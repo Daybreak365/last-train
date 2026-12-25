@@ -187,7 +187,7 @@ a{color:#adc2ff}
 }
 #surface .morph .schedule,#surface .morph .stop{transform-origin:0 0;transition:opacity .23s ease,scale .33s cubic-bezier(.2,.8,.25,1),visibility 0s}
 #surface svg:not(.showTimes) .schedule,#surface .showTimes .stop{opacity:0;visibility:hidden;pointer-events:none;scale:.76;transition-delay:0s,0s,.33s}
-#surface .stationName{transition:opacity .2s ease}
+#surface .stationName{transition:opacity .085s ease}
 @media(prefers-reduced-motion:reduce){#surface .morph .schedule,#surface .morph .stop,#surface .stationName{transition:none}}
 
 #surface .stationName text{paint-order:stroke;stroke:var(--bg);stroke-linejoin:round;stroke-width:6px;letter-spacing:-.35px}
@@ -224,6 +224,7 @@ a{color:#adc2ff}
  @keyframes land{from{opacity:0;translate:0 -14px}to{opacity:1;translate:0 0}}
  @keyframes guideIn{from{opacity:0;transform:translateY(-6px)}}
 }
+#surface svg:not(.showTimes) [data-station]:not(.morph) .schedule,#surface .showTimes [data-station]:not(.morph) .stop{display:none}
 </style><body class="intro">
 <div id="splash"><svg aria-hidden="true" class="spark one" viewBox="-50 -50 100 100"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.15"><path transform="rotate(0)" d="M0 3V45" pathLength="100" class="long"/><path transform="rotate(15)" d="M0 3V32" pathLength="100" class="short"/><path transform="rotate(30)" d="M0 3V45" pathLength="100" class="long"/><path transform="rotate(45)" d="M0 3V32" pathLength="100" class="short"/><path transform="rotate(60)" d="M0 3V45" pathLength="100" class="long"/><path transform="rotate(75)" d="M0 3V32" pathLength="100" class="short"/><path transform="rotate(90)" d="M0 3V45" pathLength="100" class="long"/><path transform="rotate(105)" d="M0 3V32" pathLength="100" class="short"/><path transform="rotate(120)" d="M0 3V45" pathLength="100" class="long"/><path transform="rotate(135)" d="M0 3V32" pathLength="100" class="short"/><path transform="rotate(150)" d="M0 3V45" pathLength="100" class="long"/><path transform="rotate(165)" d="M0 3V32" pathLength="100" class="short"/><path transform="rotate(180)" d="M0 3V45" pathLength="100" class="long"/><path transform="rotate(195)" d="M0 3V32" pathLength="100" class="short"/><path transform="rotate(210)" d="M0 3V45" pathLength="100" class="long"/><path transform="rotate(225)" d="M0 3V32" pathLength="100" class="short"/><path transform="rotate(240)" d="M0 3V45" pathLength="100" class="long"/><path transform="rotate(255)" d="M0 3V32" pathLength="100" class="short"/><path transform="rotate(270)" d="M0 3V45" pathLength="100" class="long"/><path transform="rotate(285)" d="M0 3V32" pathLength="100" class="short"/><path transform="rotate(300)" d="M0 3V45" pathLength="100" class="long"/><path transform="rotate(315)" d="M0 3V32" pathLength="100" class="short"/><path transform="rotate(330)" d="M0 3V45" pathLength="100" class="long"/><path transform="rotate(345)" d="M0 3V32" pathLength="100" class="short"/><circle class="pulse" r="14"/></g><g class="tips" fill="currentColor"><circle transform="rotate(15)" cy="42" r="1.1"/><circle transform="rotate(45)" cy="42" r="1.1"/><circle transform="rotate(75)" cy="42" r="1.1"/><circle transform="rotate(105)" cy="42" r="1.1"/><circle transform="rotate(135)" cy="42" r="1.1"/><circle transform="rotate(165)" cy="42" r="1.1"/><circle transform="rotate(195)" cy="42" r="1.1"/><circle transform="rotate(225)" cy="42" r="1.1"/><circle transform="rotate(255)" cy="42" r="1.1"/><circle transform="rotate(285)" cy="42" r="1.1"/><circle transform="rotate(315)" cy="42" r="1.1"/><circle transform="rotate(345)" cy="42" r="1.1"/></g></svg><svg aria-hidden="true" class="spark two" viewBox="-50 -50 100 100"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.15"><path transform="rotate(0)" d="M0 3V45" pathLength="100" class="long"/><path transform="rotate(15)" d="M0 3V32" pathLength="100" class="short"/><path transform="rotate(30)" d="M0 3V45" pathLength="100" class="long"/><path transform="rotate(45)" d="M0 3V32" pathLength="100" class="short"/><path transform="rotate(60)" d="M0 3V45" pathLength="100" class="long"/><path transform="rotate(75)" d="M0 3V32" pathLength="100" class="short"/><path transform="rotate(90)" d="M0 3V45" pathLength="100" class="long"/><path transform="rotate(105)" d="M0 3V32" pathLength="100" class="short"/><path transform="rotate(120)" d="M0 3V45" pathLength="100" class="long"/><path transform="rotate(135)" d="M0 3V32" pathLength="100" class="short"/><path transform="rotate(150)" d="M0 3V45" pathLength="100" class="long"/><path transform="rotate(165)" d="M0 3V32" pathLength="100" class="short"/><path transform="rotate(180)" d="M0 3V45" pathLength="100" class="long"/><path transform="rotate(195)" d="M0 3V32" pathLength="100" class="short"/><path transform="rotate(210)" d="M0 3V45" pathLength="100" class="long"/><path transform="rotate(225)" d="M0 3V32" pathLength="100" class="short"/><path transform="rotate(240)" d="M0 3V45" pathLength="100" class="long"/><path transform="rotate(255)" d="M0 3V32" pathLength="100" class="short"/><path transform="rotate(270)" d="M0 3V45" pathLength="100" class="long"/><path transform="rotate(285)" d="M0 3V32" pathLength="100" class="short"/><path transform="rotate(300)" d="M0 3V45" pathLength="100" class="long"/><path transform="rotate(315)" d="M0 3V32" pathLength="100" class="short"/><path transform="rotate(330)" d="M0 3V45" pathLength="100" class="long"/><path transform="rotate(345)" d="M0 3V32" pathLength="100" class="short"/><circle class="pulse" r="14"/></g><g class="tips" fill="currentColor"><circle transform="rotate(15)" cy="42" r="1.1"/><circle transform="rotate(45)" cy="42" r="1.1"/><circle transform="rotate(75)" cy="42" r="1.1"/><circle transform="rotate(105)" cy="42" r="1.1"/><circle transform="rotate(135)" cy="42" r="1.1"/><circle transform="rotate(165)" cy="42" r="1.1"/><circle transform="rotate(195)" cy="42" r="1.1"/><circle transform="rotate(225)" cy="42" r="1.1"/><circle transform="rotate(255)" cy="42" r="1.1"/><circle transform="rotate(285)" cy="42" r="1.1"/><circle transform="rotate(315)" cy="42" r="1.1"/><circle transform="rotate(345)" cy="42" r="1.1"/></g></svg><svg aria-hidden="true" class="spark three" viewBox="-50 -50 100 100"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.15"><path transform="rotate(0)" d="M0 3V45" pathLength="100" class="long"/><path transform="rotate(15)" d="M0 3V32" pathLength="100" class="short"/><path transform="rotate(30)" d="M0 3V45" pathLength="100" class="long"/><path transform="rotate(45)" d="M0 3V32" pathLength="100" class="short"/><path transform="rotate(60)" d="M0 3V45" pathLength="100" class="long"/><path transform="rotate(75)" d="M0 3V32" pathLength="100" class="short"/><path transform="rotate(90)" d="M0 3V45" pathLength="100" class="long"/><path transform="rotate(105)" d="M0 3V32" pathLength="100" class="short"/><path transform="rotate(120)" d="M0 3V45" pathLength="100" class="long"/><path transform="rotate(135)" d="M0 3V32" pathLength="100" class="short"/><path transform="rotate(150)" d="M0 3V45" pathLength="100" class="long"/><path transform="rotate(165)" d="M0 3V32" pathLength="100" class="short"/><path transform="rotate(180)" d="M0 3V45" pathLength="100" class="long"/><path transform="rotate(195)" d="M0 3V32" pathLength="100" class="short"/><path transform="rotate(210)" d="M0 3V45" pathLength="100" class="long"/><path transform="rotate(225)" d="M0 3V32" pathLength="100" class="short"/><path transform="rotate(240)" d="M0 3V45" pathLength="100" class="long"/><path transform="rotate(255)" d="M0 3V32" pathLength="100" class="short"/><path transform="rotate(270)" d="M0 3V45" pathLength="100" class="long"/><path transform="rotate(285)" d="M0 3V32" pathLength="100" class="short"/><path transform="rotate(300)" d="M0 3V45" pathLength="100" class="long"/><path transform="rotate(315)" d="M0 3V32" pathLength="100" class="short"/><path transform="rotate(330)" d="M0 3V45" pathLength="100" class="long"/><path transform="rotate(345)" d="M0 3V32" pathLength="100" class="short"/><circle class="pulse" r="14"/></g><g class="tips" fill="currentColor"><circle transform="rotate(15)" cy="42" r="1.1"/><circle transform="rotate(45)" cy="42" r="1.1"/><circle transform="rotate(75)" cy="42" r="1.1"/><circle transform="rotate(105)" cy="42" r="1.1"/><circle transform="rotate(135)" cy="42" r="1.1"/><circle transform="rotate(165)" cy="42" r="1.1"/><circle transform="rotate(195)" cy="42" r="1.1"/><circle transform="rotate(225)" cy="42" r="1.1"/><circle transform="rotate(255)" cy="42" r="1.1"/><circle transform="rotate(285)" cy="42" r="1.1"/><circle transform="rotate(315)" cy="42" r="1.1"/><circle transform="rotate(345)" cy="42" r="1.1"/></g></svg><button id="skip">건너뛰기 ↗</button>
 <div id="headline"><small>2027 새해맞이 특별 운행</small>
@@ -317,7 +318,7 @@ let scale=0,x=4505,y=2385,w,h,min,moved=false,start,selected,frame,drag=new Map(
 function paint(){
  scale=Math.min(4,Math.max(active?.012:min,scale));
  if(!active){x=Math.max(0,Math.min(9010,x));y=Math.max(0,Math.min(4771,y));}
- cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>{svg.setAttribute('viewBox',[x-w/scale/2,y-h/scale/2,w/scale,h/scale].join(' '));updateStops();layoutRoute();positionPin()});
+ cancelAnimationFrame(frame);frame=requestAnimationFrame(moving);
 }
 function size(){
  const fit=!scale||scale<=min+.0001;w=box.clientWidth;h=box.clientHeight;min=Math.min(w/9010,h/4771);
@@ -345,7 +346,7 @@ function pos(e){const r=box.getBoundingClientRect();return [e.clientX-r.left,e.c
 function center(){const [a,b=a]=drag.values();return [(a[0]+b[0])/2,(a[1]+b[1])/2,Math.hypot(a[0]-b[0],a[1]-b[1])]}
 box.onpointerdown=e=>{
  if(e.button!==0||e.target.closest('#buttons')||drag.size>=2)return;
- if(!drag.size){autoFrame=false;start={node:e.target.closest('[data-station]'),p:pos(e)};moved=false}else moved=true;
+ if(!drag.size){autoFrame=false;start={node:'freshStation' in e?e.freshStation:e.target.closest('[data-station]'),p:pos(e)};moved=false}else moved=true;
  drag.set(e.pointerId,pos(e));box.setPointerCapture(e.pointerId);box.classList.add('drag')
 };
 box.onpointermove=e=>{
@@ -480,43 +481,81 @@ function render(n,i){
  }
  nodes[i].innerHTML='<g class="stop">'+compact+'</g><g class="schedule">'+panel+'</g>';
  nodes[i].classList.toggle('goal',dest);
- lastLevel=''
+ lastLevel='';nodes[i]._key=null;nodes[i]._shown=null;ordering=null;labelCache.clear()
 }
-function updateStops(){
- const detailed=!active&&scale>=(svg.classList.contains("showTimes")?.68:.72);
- const z=Math.max(.08,Math.round(scale*50)/50),key=detailed?'times':active?'route':'names'+z;
- if(lastLevel===key)return;
- if(svg.classList.contains('showTimes')!==detailed){
-  coords.forEach(([a,b],i)=>nodes[i].classList.toggle('morph',Math.abs(a-x)<w/scale/2+170&&Math.abs(b-y)<h/scale/2+100));
+const labelCache=new Map();
+let ordering;
+function planNames(z){
+ if(labelCache.has(z))return labelCache.get(z);
+ const unit=Math.min(1.15,Math.max(.69,Math.sqrt(z/.48))),factor=unit/z;
+ const grid=new Map(),labels=[];
+ function insert(a,b,r,h){
+  const key=Math.floor(a/128)*1000+Math.floor(b/128);
+  if(!grid.has(key))grid.set(key,[]);
+  grid.get(key).push({a,b,r,h})
  }
- lastLevel=key;svg.classList.toggle('showTimes',detailed);
- if(detailed)return;
- const s=active ? .5 : z;
- const unit=Math.min(1.15,Math.max(.68,Math.sqrt(s/.48))),factor=unit/s;
- const priority=i=>names[i]===destination?100:graph.lines[i].length*10+neighbors[i].size;
- const order=names.map((_,i)=>i).sort((a,b)=>priority(b)-priority(a));
- const seen=[];
- const points=coords.map(([a,b])=>[a/factor,b/factor]);
- for(const i of order){
-  const stop=nodes[i].firstElementChild,label=stop.lastElementChild;
-  stop.setAttribute('transform','scale('+factor+')');
-  const [cx,cy]=points[i],goal=names[i]===destination;
-  const width=label.textContent.length*(goal?20:16)+4,half=width/2,gap=goal?20:14;
-  const choices=[[0,-gap-9],[0,gap+9],[half+gap,0],[-half-gap,0]];
-  if(neighbors[i].size>=3)for(const a of [1,-1])for(const b of [-1,1])choices.push([a*(half+8),b*(gap+7)]);
-  if(s<.19&&priority(i)<20&&!goal){label.style.opacity='0';label.style.pointerEvents='none';continue}
-  const dirs=[...neighbors[i]].map(j=>Math.atan2(points[j][1]-cy,points[j][0]-cx));
-  const cost=([a,b])=>dirs.reduce((total,theta)=>total+Math.max(0,Math.cos(theta-Math.atan2(b,a))-.7),a&&b ? .09 : 0);
-  choices.sort((a,b)=>cost(a)-cost(b));
-  let show=false;
-  for(const [dx,dy] of choices){
-   const u=cx+dx,v=cy+dy;
-   if(!goal&&(seen.some(([x,y,r])=>Math.abs(u-x)<half+r+6&&Math.abs(v-y)<24)||points.some(([x,y],j)=>j!==i&&(s>.2||priority(j)>=20)&&Math.abs(u-x)<half+9&&Math.abs(v-y)<17)))continue;
-   label.setAttribute('transform','translate('+dx+' '+dy+')');
-   seen.push([u,v,half]);show=true;break
+ function overlaps(a,b,r){
+  const key=Math.floor(a/128)*1000+Math.floor(b/128);
+  for(let i=-2;i<=2;i++)for(let j=-1;j<=1;j++){
+   const list=grid.get(key+i*1000+j);
+   if(list)for(const p of list)if(Math.abs(a-p.a)<r+p.r&&Math.abs(b-p.b)<p.h)return true
   }
-  label.style.opacity=show?'1':'0';label.style.pointerEvents=show?'':'none'
+  return false
  }
+ const sparse=z<.06;
+ for(const i of ordering){
+  const [a,b]=coords[i];
+  if(!sparse||graph.lines[i].length>1)insert(a/factor,b/factor,7,15)
+ }
+ for(const i of ordering){
+  const [a,b]=coords[i],cx=a/factor,cy=b/factor,goal=names[i]===destination;
+  if(sparse&&!goal&&graph.lines[i].length<2)continue;
+  const r=(names[i]==='총신대입구'?2:names[i].length)*(goal?10:8)+2;
+  const gap=goal?21:13;
+  const opts=[[0,-gap-9],[0,gap+9],[r+gap,0],[-r-gap,0]];
+  if(neighbors[i].size>=3)opts.push([r+8,-22],[-r-8,-22],[r+8,22],[-r-8,22]);
+  let best,score=Infinity;
+  for(const [dx,dy] of opts){
+   if(!goal&&overlaps(cx+dx,cy+dy,r))continue;
+   let cost=dx&&dy?.09:0;
+   for(const j of neighbors[i]){
+    const ax=coords[j][0]-a,ay=coords[j][1]-b;
+    cost+=Math.max(0,(ax*dx+ay*dy)/(Math.sqrt((ax*ax+ay*ay)*(dx*dx+dy*dy))||1)-.7)
+   }
+   if(cost<score){score=cost;best=[dx,dy]}
+   if(!score)break
+  }
+  if(best){labels[i]=best;insert(cx+best[0],cy+best[1],r+5,22)}
+ }
+ const plan={factor,labels};labelCache.set(z,plan);return plan
+}
+function updateStops(snapshot=false){
+ const detailed=!active&&scale>=(svg.classList.contains('showTimes')?.68:.72);
+ const z=active?.5:Math.max(.04,Math.round(scale*100)/100);
+ const key=detailed?'times':active?'route':'names'+z;
+ if(!ordering){
+  const rank=i=>names[i]===destination?100:graph.lines[i].length*10+neighbors[i].size;
+  ordering=names.map((_,i)=>i).sort((a,b)=>rank(b)-rank(a))
+ }
+ const switching=svg.classList.contains('showTimes')!==detailed;
+ if(switching)svg.classList.toggle('showTimes',detailed);
+ const plan=detailed?null:planNames(z);
+ const mx=w/(2*scale)+Math.max(160,120/scale),my=h/(2*scale)+Math.max(110,50/scale);
+ for(let i=0;i<nodes.length;i++){
+  const node=nodes[i],[a,b]=coords[i],inside=Math.abs(a-x)<mx&&Math.abs(b-y)<my;
+  if(!snapshot){
+   if(node._inside!==inside){node.style.display=inside?'':'none';node._inside=inside}
+   if(switching)node.classList.toggle('morph',inside);
+   if(!inside)continue
+  }
+  if(detailed||node._key===key)continue;
+  node._key=key;
+  const stop=node.firstElementChild,label=stop.lastElementChild,v=plan.labels[i];
+  stop.setAttribute('transform','scale('+plan.factor+')');
+  if(v)label.setAttribute('transform','translate('+v[0]+' '+v[1]+')');
+  if(node._shown!==!!v){label.style.opacity=v?'1':'0';label.style.pointerEvents=v?'':'none';node._shown=!!v}
+ }
+ lastLevel=key
 }
 function positionPin(){
  const pin=$('arrival'),guide=$('lesson');
@@ -524,7 +563,7 @@ function positionPin(){
  if(ready&&!guide.dataset.done)guide.hidden=false;
  const [a,b]=coords[names.indexOf(destination)];
  const px=w/2+(a-x)*scale,py=h/2+(b-y)*scale;
- pin.hidden=!ready||!!active||svg.classList.contains('showTimes')||px<0||py<0||px>w||py>h;
+ pin.hidden=!ready||!!active||(live.isConnected?liveTimes:svg.classList.contains('showTimes'))||px<0||py<0||px>w||py>h;
  if(pin.hidden)return;
  const title=destination==='총신대입구'?'이수':destination;
  if($('pinTitle').textContent!==title)$('pinTitle').textContent=title;
@@ -537,6 +576,80 @@ function positionPin(){
 }
 function dismissLesson(){$('lesson').hidden=true;$('lesson').dataset.done='yes'}
 $('lessonClose').onclick=dismissLesson;
+const live=document.createElement('canvas'),ctx=live.getContext('2d');
+live.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none';
+const rails=[...svg.querySelectorAll(':scope > path')].map(p=>[new Path2D(p.getAttribute('d')),p.getAttribute('stroke'),Number(p.getAttribute('stroke-width'))]);
+let restore=0,liveTimes=false,manual=false;
+function finishLive(){
+ clearTimeout(restore);manual=false;
+ if(live.isConnected){
+  live.remove();svg.style.opacity='';
+  svg.classList.toggle('showTimes',liveTimes);drawSvg()
+ }
+}
+function drawSvg(){
+ svg.setAttribute('viewBox',[x-w/scale/2,y-h/scale/2,w/scale,h/scale].join(' '));
+ updateStops();layoutRoute();positionPin()
+}
+function moving(){
+ if(!manual||active||flight){if(live.isConnected)finishLive();else drawSvg();return}
+ const ratio=Math.min(devicePixelRatio,2);
+ if(!live.isConnected){liveTimes=svg.classList.contains('showTimes');box.append(live);svg.style.opacity='0'}
+ if(live.width!==Math.round(w*ratio)||live.height!==Math.round(h*ratio)){live.width=Math.round(w*ratio);live.height=Math.round(h*ratio)}
+ clearTimeout(restore);restore=setTimeout(finishLive,155);
+ const z=Math.min(.74,Math.max(.04,Math.round(scale*100)/100));
+ const {factor,labels}=planNames(z);
+ liveTimes=scale>=(liveTimes?.68:.72);
+ ctx.globalAlpha=1;ctx.setTransform(ratio,0,0,ratio,0,0);ctx.fillStyle='#0d1226';ctx.fillRect(0,0,w,h);
+ ctx.save();ctx.translate(w/2-x*scale,h/2-y*scale);ctx.scale(scale,scale);
+ ctx.lineJoin=ctx.lineCap='round';
+ for(const [path,c,size] of rails){
+  ctx.strokeStyle=c==='white'?'#0d1226':c;ctx.lineWidth=size===13?10:size===22?15:size;ctx.stroke(path)
+ }
+ ctx.restore();ctx.textAlign='center';ctx.lineJoin='round';
+ const size=scale*factor;
+ const blend=reduce?Number(liveTimes):Math.max(0,Math.min(1,(scale-.62)/.14));
+ for(let i=0;i<names.length;i++){
+  const px=(coords[i][0]-x)*scale+w/2,py=(coords[i][1]-y)*scale+h/2;
+  if(px< -135*size||px>w+135*size||py< -80*size||py>h+80*size)continue;
+  const n=names[i],lines=graph.lines[i],goal=n===destination,multi=lines.length>1;
+  const title=n==='총신대입구'?'이수':n;
+  if(blend>0){
+   ctx.save();ctx.globalAlpha=blend;ctx.translate(px,py);ctx.scale(scale,scale);
+   const card=nodes[i].lastElementChild;
+   if(!card._commands)card._commands=[...card.children].map(el=>{
+    const num=k=>+el.getAttribute(k),fill=el.getAttribute('fill');
+    if(el.tagName==='text'){
+     const str=el.textContent,font='700 '+num('font-size')+'px sans-serif',a=num('x'),b=num('y'),align=el.getAttribute('text-anchor')==='start'?'left':'center';
+     return ()=>{ctx.fillStyle=fill;ctx.font=font;ctx.textAlign=align;ctx.fillText(str,a,b,Math.abs(a)>30&&str.includes(':')?80:210)}
+    }
+    const path=new Path2D(),stroke=el.getAttribute('stroke'),sw=num('stroke-width');
+    if(el.tagName==='circle')path.arc(num('cx'),num('cy'),num('r'),0,Math.PI*2);
+    else path.roundRect(num('x'),num('y'),num('width'),num('height'),num('rx'));
+    return ()=>{ctx.fillStyle=fill;ctx.fill(path);if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=sw;ctx.stroke(path)}}
+   });
+   for(const draw of card._commands)draw();
+   ctx.restore();if(blend===1)continue
+  }
+  ctx.globalAlpha=1-blend;ctx.beginPath();ctx.arc(px,py,(goal?10:multi?8:6)*size,0,Math.PI*2);
+  ctx.fillStyle=goal?'#d4ff64':'#0d1226';ctx.fill();ctx.strokeStyle=goal||multi?'white':graph.colors[lines[0]];ctx.lineWidth=4*size;ctx.stroke();
+  if(multi){ctx.beginPath();ctx.arc(px,py,2.7*size,0,Math.PI*2);ctx.fillStyle='white';ctx.fill()}
+  if(labels[i]&&!goal){
+   const a=px+labels[i][0]*size,b=py+(labels[i][1]+5)*size;
+   ctx.font='700 '+Math.round(16*size)+'px sans-serif';ctx.strokeStyle='#0d1226';ctx.lineWidth=5*size;ctx.strokeText(title,a,b);ctx.fillStyle='#f4f7ff';ctx.fillText(title,a,b)
+  }
+ }
+ positionPin()
+}
+box.addEventListener('wheel',()=>{if(!active)manual=true},{capture:true,passive:true});
+box.addEventListener('pointermove',()=>{if(drag.size>1&&!active)manual=true},{capture:true,passive:true});
+window.addEventListener('pointerdown',e=>{
+ const hit=live.isConnected&&box.contains(e.target);
+ finishLive();
+ if(hit)e.freshStation=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-station]')||null
+},true);
+window.addEventListener('keydown',finishLive,true);
+
 let destination,data,alt;
 function normalize(s){
  s=s.trim().replace(/\s/g,'').normalize('NFC');
@@ -636,13 +749,13 @@ function plan(cam){
  return plans
 }
 async function snapshot({left,top,width,height,density,level,lo}){
- const saved=scale;scale=level;updateStops();
+ const saved=scale;scale=level;updateStops(true);
  const copy=svg.cloneNode(false);
  for(const child of svg.children){
   if(!child.hasAttribute('data-station')){copy.append(child.cloneNode(true));continue}
   const m=child.transform.baseVal.getItem(0).matrix;
   if(m.e<left-140||m.e>left+width+140||m.f<top-100||m.f>top+height+100)continue;
-  const node=child.cloneNode(false);
+  const node=child.cloneNode(false);node.style.display="";
   node.append((level>=.72?child.lastElementChild:child.firstElementChild).cloneNode(true));
   copy.append(node)
  }
