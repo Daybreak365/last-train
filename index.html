@@ -75,11 +75,14 @@ body:has(#detail:not([hidden])) #hint{display:none}
 #splash{position:fixed;inset:0;background:radial-gradient(ellipse at 50% 74%,#0a3847,transparent 69%),#061526;color:#f6fcff;text-align:center;overflow:hidden;--mint:#66f5be;--ease:cubic-bezier(.16,.85,.23,1)}
 #skip{position:absolute;right:4%;top:5%;border:1px solid #ffffff40;border-radius:24px;padding:9px 16px;font-size:14px;z-index:2}
 #headline{position:absolute;width:100%;top:41%;transform:translateY(-50%);font-weight:800;letter-spacing:-.055em;font-size:min(8vw,6.1dvh,74px);line-height:1.25}
-#headline small{display:block;color:#94ddd6;font:700 min(3.6vw,2.5dvh,19px) Arial;letter-spacing:.12em;margin-bottom:3dvh}
+#headline small{display:flex;align-items:center;justify-content:center;gap:.55em;color:#fff1bc;font-size:min(5.6vw,4.4dvh,42px);font-weight:750;letter-spacing:-.035em;margin-bottom:2.3dvh}
+#headline small:before,#headline small:after{content:"";width:1.1em;height:1.1em;background:repeating-conic-gradient(from -4deg,#ffda75 0deg 8deg,transparent 8deg 30deg);mask:radial-gradient(circle,transparent 26%,black 28% 60%,transparent 62%);animation:burst .85s var(--ease) both}
+@keyframes burst{from{scale:.1;rotate:-32deg;opacity:0}}
+@media(prefers-reduced-motion:reduce){#headline small:before,#headline small:after{animation:none}}
 #clock{display:flex;justify-content:center;font:900 min(33vw,24dvh,270px)/1 Arial;letter-spacing:-.065em;padding-right:.065em;margin:1dvh 0 2dvh;overflow:hidden;color:var(--mint)}
 #clock span{height:1em;display:grid}
 #headline b{display:inline-block;color:var(--mint)}
-#headline p{color:#c5d8e2;font-size:min(4vw,2.8dvh,21px);font-weight:500;letter-spacing:-.025em;margin-top:2dvh}
+#headline p{color:#d6e9ef;font-size:min(4.6vw,3.3dvh,28px);font-weight:600;letter-spacing:-.025em;margin-top:2dvh}
 #rails{position:absolute;top:74%;height:15%;width:100%;left:0;transform:translateY(-50%);overflow:visible}
 #target{position:absolute;top:79%;width:100%;font-size:min(4.6vw,3.3dvh,24px);font-weight:bold}
 #app{position:fixed;inset:0}
@@ -92,7 +95,7 @@ body:has(#detail:not([hidden])) #hint{display:none}
  #clock span{animation:roll .72s .7s var(--ease) both}
  #headline strong{display:inline-block;animation-delay:.36s}
  #headline b{animation-delay:.95s}
- #headline p{animation-delay:1.25s}
+ #headline p{animation-delay:1.05s}
  #target{animation-delay:1.55s}
  #rails path{stroke-dasharray:1;animation:track 1.55s var(--ease) both}
  #splash svg circle{transform-origin:50% 50%;animation:station .5s 1s var(--ease) both}
@@ -110,10 +113,10 @@ body:has(#detail:not([hidden])) #hint{display:none}
 }
 </style><body class="intro">
 <div id="splash"><button id="skip">건너뛰기 ↗</button>
-<div id="headline"><small>2026.12.31　→　2027.01.01</small>
+<div id="headline"><small>2027 새해맞이 특별 운행</small>
 <div id="clock" aria-label="새벽 1시에서 2시까지"><div aria-hidden="true">0</div><span aria-hidden="true">1<br>2</span><div aria-hidden="true">:00</div></div>
 <strong>서울 지하철</strong> <b>1시간 연장</b>
-<p>역마다 막차 시각이 달라요.<br>지도는 예년 시간표 기준 예상 시각이에요.</p></div>
+<p>12월 31일 밤부터 1월 1일 새벽 2시까지</p></div>
 <svg id="rails" aria-hidden="true" viewBox="0 0 1000 100" preserveAspectRatio="none" fill="none" stroke-width="6"><path vector-effect="non-scaling-stroke" pathLength="1" d="M-5 5H210Q235 5 260 27.5T310 50H500" stroke="#41c6ff"/><path vector-effect="non-scaling-stroke" pathLength="1" d="M1005 95H790Q765 95 740 72.5T690 50H500" stroke="#66f5be"/></svg>
 <svg style="position:absolute;left:50%;top:74%;transform:translate(-50%,-50%)" width="34" height="34" aria-hidden="true"><circle cx="17" cy="17" r="13" fill="#061526" stroke="white" stroke-width="6"/></svg>
 <div id="target"></div></div>
