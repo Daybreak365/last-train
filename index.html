@@ -563,17 +563,46 @@ function scene(){
   return {z,a:cx+(4505-cx)*t*min/z,b:sy+(2385.5-sy)*t*min/z}
  }}
 }
-// Rasterize three bounded map views during the opening title, never in the zoom loop.
-async function snapshot(cam,level,z){
+// Fit each texture to the union of visible map bounds over a short zoom interval.
+function plan(cam){
+ const cuts=[cam.start];
+ if(cam.start>.74)cuts.push(.69);
+ while(cuts.at(-1)>min*1.65)cuts.push(cuts.at(-1)/1.56);
+ cuts.push(min);
+ const plans=[];
+ for(let i=1;i<cuts.length;i++){
+  const hi=cuts[i-1],lo=cuts[i],peak=i===1?hi:hi*1.04;
+  const floor=i===cuts.length-1?lo:lo*.96;
+  let left=9010,top=4771,right=0,bottom=0;
+  for(let k=0;k<=12;k++){
+   const z=floor+(peak-floor)*k/12,t=Math.log(z/cam.start)/Math.log(min/cam.start);
+   const a=cam.cx+(4505-cam.cx)*t*min/z,b=cam.sy+(2385.5-cam.sy)*t*min/z;
+   left=Math.min(left,a-w*.505/z);right=Math.max(right,a+w*.505/z);
+   top=Math.min(top,b-h*.505/z);bottom=Math.max(bottom,b+h*.505/z)
+  }
+  left=Math.max(0,left);top=Math.max(0,top);
+  const width=Math.min(9010,right)-left,height=Math.min(4771,bottom)-top;
+  const level=i===1?cam.start:i===cuts.length-1?min:Math.sqrt(hi*lo);
+  const density=Math.min(peak*Math.max(1.08,devicePixelRatio),4096/width,4096/height);
+  plans.push({left,top,width,height,density,level,lo})
+ }
+ const pixels=plans.reduce((n,p)=>n+p.width*p.height*p.density**2,0);
+ const budget=w<700?20500000:34000000;
+ if(pixels>budget)for(const p of plans)p.density*=Math.sqrt(budget/pixels);
+ return plans
+}
+async function snapshot({left,top,width,height,density,level,lo}){
  const saved=scale;scale=level;updateStops();
- const copy=svg.cloneNode(true);
+ const copy=svg.cloneNode(false);
+ for(const child of svg.children){
+  if(!child.hasAttribute('data-station')){copy.append(child.cloneNode(true));continue}
+  const m=child.transform.baseVal.getItem(0).matrix;
+  if(m.e<left-140||m.e>left+width+140||m.f<top-100||m.f>top+height+100)continue;
+  const node=child.cloneNode(false);
+  node.append((level>=.72?child.lastElementChild:child.firstElementChild).cloneNode(true));
+  copy.append(node)
+ }
  scale=saved;updateStops();
- const near=level>=.72;
- copy.querySelectorAll(near?'.stop':'.schedule').forEach(el=>el.remove());
- const a=level===min?4505:cam.cx,b=level===min?2385.5:cam.sy;
- const width=Math.min(9010,w/z*1.18),height=Math.min(4771,h/z*1.18);
- const left=Math.max(0,Math.min(9010-width,a-width/2)),top=Math.max(0,Math.min(4771-height,b-height/2));
- const density=Math.min(level*Math.min(2,devicePixelRatio),3200/width,2600/height,Math.sqrt(4200000/(width*height)));
  const canvas=document.createElement('canvas');
  canvas.width=Math.ceil(width*density);canvas.height=Math.ceil(height*density);
  copy.setAttribute('width',canvas.width);copy.setAttribute('height',canvas.height);
@@ -585,14 +614,14 @@ async function snapshot(cam,level,z){
   canvas.getContext('2d').drawImage(image,0,0);
  }finally{URL.revokeObjectURL(url)}
  canvas.style.cssText='position:absolute;top:0;left:0;transform-origin:0 0;pointer-events:none;will-change:transform,opacity';
- return {canvas,left,top,width,height}
+ return {canvas,left,top,width,height,lo}
 }
 async function prepare(){
  const cam=scene(),layers=[];
- for(const [level,z] of [[cam.start,.55],[Math.max(.34,min*1.4),Math.max(min,.13)],[min,min]]){
+ for(const segment of plan(cam)){
   await new Promise(r=>setTimeout(r,90));
   if(!$('app').inert||cam.w!==w||cam.h!==h)return;
-  layers.push(await snapshot(cam,level,z))
+  layers.push(await snapshot(segment))
  }
  if($('app').inert)prepared={cam,layers}
 }
@@ -614,12 +643,14 @@ function flyOut(){
  const {cam,layers}=prepared;prepared=null;
  reset();svg.style.opacity='0';
  const anims=[];
- for(let i=2;i>=0;i--){
-  const {canvas,left,top,width,height}=layers[i];
+ for(let i=layers.length-1;i>=0;i--){
+  const {canvas,left,top,width,height,lo}=layers[i];
   const keys=Array.from({length:121},(_,k)=>{
-   const {a,b,z}=cam.at(k/120);
+   const {a,b,z:zoom}=cam.at(k/120);
+   const entry=i?layers[i-1].lo:cam.start;
+   const z=Math.min(zoom,entry*1.25);
    const tx=w/2+(left-a)*z,ty=h/2+(top-b)*z;
-   const opacity=i===2?1:Math.max(0,Math.min(1,i===0?(z-.58)/.2:(z-min)/(Math.max(.26,min*1.65)-min)));
+   const opacity=zoom>entry*1.18?0:i===layers.length-1?1:Math.max(0,Math.min(1,(z/lo-.965)/.07));
    return {transform:'translate3d('+tx+'px,'+ty+'px,0) scale('+width*z/canvas.width+','+height*z/canvas.height+')',opacity}
   });
   box.append(canvas);
