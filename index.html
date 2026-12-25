@@ -235,7 +235,17 @@ a{color:#adc2ff}
  @keyframes guideIn{from{opacity:0;transform:translateY(-6px)}}
 }
 #surface svg:not(.showTimes) [data-station]:not(.morph) .schedule,#surface .showTimes [data-station]:not(.morph) .stop{display:none}
-body.picking #splash{display:none}
+#splash{transition:opacity .36s ease}
+body.picking #splash{opacity:.12;pointer-events:none}
+body.picking #skip,body.picking #headline,body.picking #target{visibility:hidden}
+body.entering #target{visibility:visible;top:48%;font-size:clamp(22px,5vw,38px);animation:none}
+body.entering #splash{opacity:1}
+body.entering #rails,body.entering #splash>svg{opacity:0}
+body.picking.reveal:before,body.picking.reveal:after{display:none}
+@media(prefers-reduced-motion:no-preference){
+ #chooser.start[open]{animation:pickIntro .38s cubic-bezier(.16,.85,.23,1) both}
+ @keyframes pickIntro{from{opacity:0;transform:translateY(15px) scale(.97)}}
+}
 body.picking{background:radial-gradient(ellipse at 50% 76%,#293565,#0b1025 78%);height:100dvh}
 body.picking:before,body.picking:after{content:'';position:fixed;width:55vw;height:24vh;border:9px solid #4d76ff;border-left:0;border-radius:0 80px 80px 0;left:-10vw;top:12%;opacity:.5;transform:rotate(-18deg)}
 body.picking:after{left:auto;right:-15vw;top:60%;border-color:#caff62;transform:rotate(162deg)}
@@ -712,7 +722,7 @@ function change(n){
  $('chooser').close();
  if(starting||n!==destination){
   try{history.pushState(null,'','?to='+encodeURIComponent(n))}catch{location.search='?to='+encodeURIComponent(n);return}
-  if(starting)begin();else openMap()
+  if(starting)enterDestination();else openMap()
  }
 }
 function list(input,out,select){
@@ -765,11 +775,28 @@ $('kakao').onclick=async()=>{
 window.onpopstate=()=>{if(!validStop()){location.reload();return}$('chooser').close();openMap()};
 size();new ResizeObserver(size).observe(box);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let introTimer;
+function finishTitle(skip=false){
+ clearTimeout(introTimer);
+ if(starting){
+  if(!$('chooser').open)chooseStart()
+ }else reveal(skip)
+}
+async function enterDestination(){
+ starting=false;
+ $('chooser').classList.remove('start');
+ document.body.classList.add('entering');
+ openMap();
+ if(!reduce&&min<.55&&$('detail').hidden){
+  await Promise.race([prepare().catch(()=>{prepared=null}),new Promise(done=>setTimeout(done,1250))])
+ }
+ reveal()
+}
 function begin(){
  starting=false;document.body.classList.remove('picking');$('chooser').classList.remove('start');
  openMap();
  if(!reduce&&min<.55)prepare().catch(()=>{prepared=null});
- setTimeout(reveal,reduce?2900:3650)
+
 }
 let flight=null,prepared=null;
 const ease=u=>u*u*u*(10+u*(-15+6*u));
@@ -838,7 +865,7 @@ async function snapshot({left,top,width,height,density,level,lo}){
 async function prepare(){
  const cam=scene(),layers=[];
  for(const segment of plan(cam)){
-  await new Promise(r=>setTimeout(r,90));
+  await new Promise(r=>setTimeout(r,document.body.classList.contains('entering')?0:90));
   if(!$('app').inert||cam.w!==w||cam.h!==h)return;
   layers.push(await snapshot(segment))
  }
@@ -884,13 +911,14 @@ function reveal(skip=false){
  $('app').inert=false;document.body.classList.add('reveal');
  setTimeout(()=>{$('splash')?.remove();document.body.className=''},reduce?220:850)
 }
-$('splash').onclick=()=>reveal(true);
+$('splash').onclick=()=>finishTitle(true);
 document.addEventListener('keydown',e=>{
- if(starting)return;
- if($('app').inert&&['Escape','Enter',' '].includes(e.key)){e.preventDefault();reveal(true)}
+ if($('chooser').open)return;
+ if($('app').inert&&['Escape','Enter',' '].includes(e.key)){e.preventDefault();finishTitle(true)}
  else if(e.key==='Escape')exit()
 });
-if(starting)chooseStart();else begin();
+if(starting)$('target').textContent='서울 막차 지도';else begin();
+introTimer=setTimeout(finishTitle,reduce?2900:3650);
 
 })();
 (()=>{
