@@ -1,0 +1,20 @@
+<!doctype html><html lang="ko"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>서울 막차 지도 · 유입 통계</title>
+<style>
+*{box-sizing:border-box}body{max-width:730px;margin:40px auto;padding:0 18px;background:#0d1226;color:#f9faff;font:16px/1.65 system-ui,sans-serif;word-break:keep-all;letter-spacing:-.035em}a{color:#c9ff68;text-decoration:none}h1{font-size:30px;letter-spacing:-.055em;margin:8px 0}p,small{color:#c4d1ef}section{padding:13px 16px;display:flex;align-items:center;gap:14px;background:#1c2744;border-radius:14px;margin:7px 0}b{flex:1}button{background:#304773;color:white;border:0;border-radius:9px;padding:10px;cursor:pointer;font-weight:bold}section:first-child{background:#294dd3}section a{font-size:14px}small{display:block;margin-top:20px}
+</style>
+<a href="./" rel="noreferrer">← 서울 막차 지도</a><h1>어디에서 들어왔나요?</h1>
+<p>채널별 홍보 링크를 복사해 게시물에 넣어 주세요. 각 항목의 ‘통계 보기’를 누르면 Hits에서 해당 채널의 방문 기록을 볼 수 있어요.</p>
+<main></main>
+<small>공개 페이지 조회 수 기준입니다. 새로고침은 중복될 수 있으며 공유창을 열거나 링크를 복사한 횟수는 포함하지 않아요. 채널 태그와 유입 주소가 없으면 직접 방문으로 분류해요. 추적 방지 설정이나 차단 도구에 따라 누락될 수 있어요. 공개 카운터는 외부 요청의 영향을 받을 수 있습니다.</small>
+<script>
+for(const [k,n] of Object.entries({all:'전체 조회',threads:'Threads',x:'X',instagram:'인스타그램',everytime:'에브리타임',fmkorea:'에펨코리아',dcinside:'디시인사이드',daangn:'당근',geeknews:'GeekNews',reddit:'Reddit',kakao:'카카오톡',naver:'네이버',google:'구글',share:'기기 공유 링크',copy:'복사한 링크',direct:'직접 방문',other:'기타 유입'})){
+ const el=document.createElement('section');
+ el.innerHTML='<b>'+n+'</b><a rel="noreferrer" target="_blank" href="https://hits.sh/daybreak365.github.io/last-train/2027/'+k+'/">통계 보기 ↗</a>';
+ if(!['all','direct','other','share','copy'].includes(k)){
+ const btn=document.createElement('button');btn.textContent='링크 복사';btn.onclick=async()=>{
+ const url='https://daybreak365.github.io/last-train/?utm_source='+k;
+ try{await navigator.clipboard.writeText(url);btn.textContent='복사 완료'}catch{prompt('홍보 링크',url)}
+ };el.append(btn)}
+ document.querySelector('main').append(el)
+}
+</script></html>
