@@ -185,7 +185,11 @@ a{color:#adc2ff}
  @keyframes scatterDots{0%{scale:.22;opacity:0}32%{opacity:1}65%{opacity:.9}100%{scale:1.1;opacity:0}}
  @keyframes pop{0%{scale:.01;opacity:0;stroke-width:6}25%{opacity:1}100%{scale:1.7;opacity:0;stroke-width:.2}}
 }
-#surface svg:not(.showTimes) .schedule,#surface .showTimes .stop{display:none}
+#surface .morph .schedule,#surface .morph .stop{transform-origin:0 0;transition:opacity .23s ease,scale .33s cubic-bezier(.2,.8,.25,1),visibility 0s}
+#surface svg:not(.showTimes) .schedule,#surface .showTimes .stop{opacity:0;visibility:hidden;pointer-events:none;scale:.76;transition-delay:0s,0s,.33s}
+#surface .stationName{transition:opacity .2s ease}
+@media(prefers-reduced-motion:reduce){#surface .morph .schedule,#surface .morph .stop,#surface .stationName{transition:none}}
+
 #surface .stationName text{paint-order:stroke;stroke:var(--bg);stroke-linejoin:round;stroke-width:6px;letter-spacing:-.35px}
 #surface [data-station]:hover .stationName text{fill:#d4ff64}
 #surface [data-station]:hover .schedule>rect:first-child{stroke:#fff;stroke-width:3px}
@@ -454,9 +458,12 @@ function render(n,i){
  lastLevel=''
 }
 function updateStops(){
- const detailed=!active&&scale>=.72;
+ const detailed=!active&&scale>=(svg.classList.contains("showTimes")?.68:.72);
  const z=Math.max(.08,Math.round(scale*50)/50),key=detailed?'times':active?'route':'names'+z;
  if(lastLevel===key)return;
+ if(svg.classList.contains('showTimes')!==detailed){
+  coords.forEach(([a,b],i)=>nodes[i].classList.toggle('morph',Math.abs(a-x)<w/scale/2+170&&Math.abs(b-y)<h/scale/2+100));
+ }
  lastLevel=key;svg.classList.toggle('showTimes',detailed);
  if(detailed)return;
  const s=active ? .5 : z;
@@ -472,7 +479,7 @@ function updateStops(){
   const width=label.textContent.length*(goal?20:16)+4,half=width/2,gap=goal?20:14;
   const choices=[[0,-gap-9],[0,gap+9],[half+gap,0],[-half-gap,0]];
   if(neighbors[i].size>=3)for(const a of [1,-1])for(const b of [-1,1])choices.push([a*(half+8),b*(gap+7)]);
-  if(s<.19&&priority(i)<20&&!goal){label.style.display='none';continue}
+  if(s<.19&&priority(i)<20&&!goal){label.style.opacity='0';label.style.pointerEvents='none';continue}
   const dirs=[...neighbors[i]].map(j=>Math.atan2(points[j][1]-cy,points[j][0]-cx));
   const cost=([a,b])=>dirs.reduce((total,theta)=>total+Math.max(0,Math.cos(theta-Math.atan2(b,a))-.7),a&&b ? .09 : 0);
   choices.sort((a,b)=>cost(a)-cost(b));
@@ -483,7 +490,7 @@ function updateStops(){
    label.setAttribute('transform','translate('+dx+' '+dy+')');
    seen.push([u,v,half]);show=true;break
   }
-  label.style.display=show?'':'none'
+  label.style.opacity=show?'1':'0';label.style.pointerEvents=show?'':'none'
  }
 }
 let destination,data,alt;
@@ -544,14 +551,43 @@ window.onpopstate=()=>{$('chooser').close();openMap()};
 size();new ResizeObserver(size).observe(box);
 openMap();
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function reveal(){
+
+let flight=0;
+function stopFlight(){
+ if(!flight)return;
+ cancelAnimationFrame(flight);flight=0
+}
+for(const type of ['pointerdown','wheel','keydown','input','resize','popstate'])
+ window.addEventListener(type,stopFlight,{capture:true,passive:true});
+function flyOut(){
+ const [cx,cy]=coords[names.indexOf(destination)];
+ const startScale=Math.min(1.26,Math.max(.8,w/935),h/345);
+ const startY=cy+(cy>2385?-1:1)*Math.min(125,h*.15/startScale);
+ x=cx;y=startY;scale=startScale;paint();
+ const begin=performance.now()+1380;
+ function tick(now){
+  if(now<begin){flight=requestAnimationFrame(tick);return}
+  const u=Math.min(1,(now-begin)/2150);
+  const t=u*u*u*(10+u*(-15+6*u));
+  scale=startScale*Math.pow(min/startScale,t);
+  // Move the destination steadily from screen center to its overview position.
+  x=cx+(4505-cx)*t*min/scale;
+  y=startY+(2385.5-startY)*t*min/scale;
+  paint();
+  flight=u<1?requestAnimationFrame(tick):0
+ }
+ flight=requestAnimationFrame(tick)
+}
+function reveal(skip=false){
  if(!$('splash')||!$('app').inert)return;
+ if(!skip&&!reduce&&$('detail').hidden)flyOut();
+ else reset();
  $('app').inert=false;document.body.classList.add('reveal');
  setTimeout(()=>{$('splash')?.remove();document.body.className=''},reduce?220:850)
 }
-$('splash').onclick=reveal;
+$('splash').onclick=()=>reveal(true);
 document.addEventListener('keydown',e=>{
- if($('app').inert&&['Escape','Enter',' '].includes(e.key)){e.preventDefault();reveal()}
+ if($('app').inert&&['Escape','Enter',' '].includes(e.key)){e.preventDefault();reveal(true)}
  else if(e.key==='Escape')exit()
 });
 setTimeout(reveal,reduce?2900:3650);
