@@ -436,7 +436,7 @@ function render(n,i){
  const plate=dest?'<rect x="-'+(name.length*10+9)+'" y="-16" width="'+(name.length*20+18)+'" height="30" rx="11" fill="#d4ff64"/>':'';
  compact+='<g class="stationName">'+plate+text(0,5,name,dest?19:16,color)+'</g>';
  let panel=`<rect x="-114" y="-59" width="228" height="118" rx="17" fill="${dest?'#2548cf':'#1b2644'}" stroke="${dest?'#d4ff64':'#435579'}" stroke-width="${dest?4:2}"/>`;
- if(dest)panel+=text(0,-17,'도착역',19,color)+text(0,28,name,Math.min(42,206/name.length),'white');
+ if(dest)panel+=text(0,-17,'도착역',19,'#d4ff64')+text(0,28,name,Math.min(42,206/name.length),'white');
  else{
   lines.forEach((l,j)=>{panel+='<circle cx="'+(-91+28*j)+'" cy="-34" r="12" fill="'+graph.colors[l]+'"/>'+text(-91+28*j,-29,l,15,'#0d1226')});
   const left=-99+lines.length*28;
@@ -552,31 +552,81 @@ size();new ResizeObserver(size).observe(box);
 openMap();
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-let flight=0;
+let flight=null,prepared=null;
+const ease=u=>u*u*u*(10+u*(-15+6*u));
+function scene(){
+ const [cx,cy]=coords[names.indexOf(destination)];
+ const start=Math.min(1.26,Math.max(.8,w/935),h/345);
+ const sy=cy+(cy>2385?-1:1)*Math.min(125,h*.15/start);
+ return {w,h,cx,sy,start,end:min,at(u){
+  const t=ease(u),z=start*Math.pow(min/start,t);
+  return {z,a:cx+(4505-cx)*t*min/z,b:sy+(2385.5-sy)*t*min/z}
+ }}
+}
+// Rasterize three bounded map views during the opening title, never in the zoom loop.
+async function snapshot(cam,level,z){
+ const saved=scale;scale=level;updateStops();
+ const copy=svg.cloneNode(true);
+ scale=saved;updateStops();
+ const near=level>=.72;
+ copy.querySelectorAll(near?'.stop':'.schedule').forEach(el=>el.remove());
+ const a=level===min?4505:cam.cx,b=level===min?2385.5:cam.sy;
+ const width=Math.min(9010,w/z*1.18),height=Math.min(4771,h/z*1.18);
+ const left=Math.max(0,Math.min(9010-width,a-width/2)),top=Math.max(0,Math.min(4771-height,b-height/2));
+ const density=Math.min(level*Math.min(2,devicePixelRatio),3200/width,2600/height,Math.sqrt(4200000/(width*height)));
+ const canvas=document.createElement('canvas');
+ canvas.width=Math.ceil(width*density);canvas.height=Math.ceil(height*density);
+ copy.setAttribute('width',canvas.width);copy.setAttribute('height',canvas.height);
+ copy.setAttribute('viewBox',[left,top,width,height].join(' '));copy.setAttribute('preserveAspectRatio','none');
+ copy.querySelector('style').textContent+='svg{font-family:Pretendard,Apple SD Gothic Neo,Malgun Gothic,sans-serif}path[stroke="white"]{stroke:#0d1226}path[stroke-width="13"]{stroke-width:10}path[stroke-width="22"]{stroke-width:15}.stationName text{paint-order:stroke;stroke:#0d1226;stroke-linejoin:round;stroke-width:6px;letter-spacing:-.35px}.goal .stationName text{stroke:none;fill:#111932}';
+ const url=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(copy)],{type:'image/svg+xml'}));
+ try{
+  const image=new Image();image.src=url;await image.decode();
+  canvas.getContext('2d').drawImage(image,0,0);
+ }finally{URL.revokeObjectURL(url)}
+ canvas.style.cssText='position:absolute;top:0;left:0;transform-origin:0 0;pointer-events:none;will-change:transform,opacity';
+ return {canvas,left,top,width,height}
+}
+async function prepare(){
+ const cam=scene(),layers=[];
+ for(const [level,z] of [[cam.start,.55],[Math.max(.34,min*1.4),Math.max(min,.13)],[min,min]]){
+  await new Promise(r=>setTimeout(r,90));
+  if(!$('app').inert||cam.w!==w||cam.h!==h)return;
+  layers.push(await snapshot(cam,level,z))
+ }
+ if($('app').inert)prepared={cam,layers}
+}
+if(!reduce&&min<.55)prepare().catch(()=>{prepared=null});
 function stopFlight(){
+ prepared=null;
  if(!flight)return;
- cancelAnimationFrame(flight);flight=0
+ const {cam,anims,layers}=flight;
+ const u=Math.min(1,Math.max(0,((anims[0].currentTime||0)-1380)/2150));
+ const {a,b,z}=cam.at(u);
+ flight=null;
+ anims.forEach(anim=>anim.cancel());layers.forEach(l=>l.canvas.remove());
+ svg.style.opacity='';x=a;y=b;scale=z;paint()
 }
 for(const type of ['pointerdown','wheel','keydown','input','resize','popstate'])
  window.addEventListener(type,stopFlight,{capture:true,passive:true});
 function flyOut(){
- const [cx,cy]=coords[names.indexOf(destination)];
- const startScale=Math.min(1.26,Math.max(.8,w/935),h/345);
- const startY=cy+(cy>2385?-1:1)*Math.min(125,h*.15/startScale);
- x=cx;y=startY;scale=startScale;paint();
- const begin=performance.now()+1380;
- function tick(now){
-  if(now<begin){flight=requestAnimationFrame(tick);return}
-  const u=Math.min(1,(now-begin)/2150);
-  const t=u*u*u*(10+u*(-15+6*u));
-  scale=startScale*Math.pow(min/startScale,t);
-  // Move the destination steadily from screen center to its overview position.
-  x=cx+(4505-cx)*t*min/scale;
-  y=startY+(2385.5-startY)*t*min/scale;
-  paint();
-  flight=u<1?requestAnimationFrame(tick):0
+ if(!prepared||prepared.cam.w!==w||prepared.cam.h!==h){reset();return}
+ const {cam,layers}=prepared;prepared=null;
+ reset();svg.style.opacity='0';
+ const anims=[];
+ for(let i=2;i>=0;i--){
+  const {canvas,left,top,width,height}=layers[i];
+  const keys=Array.from({length:121},(_,k)=>{
+   const {a,b,z}=cam.at(k/120);
+   const tx=w/2+(left-a)*z,ty=h/2+(top-b)*z;
+   const opacity=i===2?1:Math.max(0,Math.min(1,i===0?(z-.58)/.2:(z-min)/(Math.max(.26,min*1.65)-min)));
+   return {transform:'translate3d('+tx+'px,'+ty+'px,0) scale('+width*z/canvas.width+','+height*z/canvas.height+')',opacity}
+  });
+  box.append(canvas);
+  anims.push(canvas.animate(keys,{delay:1380,duration:2150,fill:'both'}))
  }
- flight=requestAnimationFrame(tick)
+ flight={cam,anims,layers};
+ anims[0].onfinish=()=>{if(flight?.anims===anims)stopFlight()}
 }
 function reveal(skip=false){
  if(!$('splash')||!$('app').inert)return;
