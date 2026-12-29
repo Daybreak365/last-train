@@ -410,7 +410,7 @@ function exit(){if(active&&selected)focus(selected);removeRoute(); $('detail').h
 $('close').onclick=exit;
 function show(html){$('body').innerHTML=html;$('detail').hidden=false;$('detail').scrollTop=0}
 $('info').onclick=()=>{
- exit();show('<h2>'+destination+' 도착 막차 지도</h2><p>2026.12.31 밤 → 2027.1.1 새벽</p><p>서울시는 1~9호선(서울교통공사 구간), 우이신설선과 신림선을 새벽 2시까지 연장해 총 99회 추가 운행한다고 발표했어요.</p><p><b>새벽 2시는 종착역 도착 기준이에요.</b> 1호선 종각역은 23시부터 행사 종료까지 무정차 통과하며 출입구를 통제해요. 현장 상황에 따라 달라질 수 있어요.</p><p>방향에 관계없이 도착역까지 연결되는 마지막 두 출발편을 표시해요. 환승은 최대 2회, 각 5분 이상으로 계산했어요. 신림선 이용 경로가 따로 있으면 상세 화면 아래에서 확인할 수 있어요.</p><p>1~4호선은 평일표에 12월 31일 특별표를 합치고, 같은 열차는 특별표를 우선했어요. 5~8호선은 공사가 발표한 당일 정규·변경·임시편을 사용해요. 종착역에 22시 이후 도착하는 열차 중 20시 이후 출발하는 경로를 찾아요. 신림선은 자정 이후 평일 배차를 바탕으로 추정하며 연장편은 포함하지 않아요.</p><p><b>운휴·변경 안내</b>　1호선 G512는 운휴하며 K512는 구로까지 운행해요. 2호선 회송 9504·9505·9507은 제외했어요. 급행 통과역에서는 승하차할 수 없어요.</p><p>평일편은 당일 추가 변경 가능성이 있어요. 연결편 미확인은 수록 범위와 환승 조건을 만족한 경로가 없다는 뜻이에요. 출발 전 역 안내를 확인하세요.</p><p><a href="https://www.korail.com/ticket/reserve/train-timeTable" target="_blank" rel="noopener">코레일 평일·임시 시간표</a> · <a href="https://data.seoul.go.kr/dataList/OA-22522/F/1/datasetView.do" target="_blank" rel="noopener">서울시 2·3호선 평일 자료(2025.9)</a> · <a href="https://www.seoulmetro.co.kr/kr/cyberStation.do" target="_blank" rel="noopener">역별 시간표</a></p><p>지도를 끌어서 이동하고 휠이나 두 손가락으로 확대·축소하세요. 전은 앞차, 막은 막차예요. 앞차나 막차를 누르면 지도에 경로가 표시돼요. 노란 번호는 환승 순서예요.</p><p>방문 횟수와 유입 채널을 공개 카운터 Hits.sh로 집계해요. 검색한 역과 공유 주소는 전송하지 않아요.</p><small>2026.12.30 확인　<a href="https://www.seoul.go.kr/story/bell/mobile.html" target="_blank" rel="noopener">서울시 공지</a> · <a href="https://topis.seoul.go.kr/notice/openNoticeList.do" target="_blank" rel="noopener">TOPIS</a> · <a href="https://www.seoulmetro.co.kr/kr/board.do?menuIdx=546&bbsIdx=2222209" target="_blank" rel="noopener">공사 공지</a> · <a href="https://www.seoulmetro.co.kr/boardFileDown.do?file_idx=31386" target="_blank" rel="noopener">공식 시간표 XLSX</a></small>')
+ exit();show('<h2>'+destination+' 도착 막차 지도</h2><p>2026.12.31 밤 → 2027.1.1 새벽</p><p>서울시는 1~9호선(서울교통공사 구간), 우이신설선과 신림선을 새벽 2시까지 연장해 총 99회 추가 운행한다고 발표했어요.</p><p><b>새벽 2시는 종착역 도착 기준이에요.</b> 1호선 종각역은 23시부터 행사 종료까지 무정차 통과하며 출입구를 통제해요. 현장 상황에 따라 달라질 수 있어요.</p><p>막차는 목적지까지 갈 수 있는 가장 늦은 출발편이에요. 앞차는 막차보다 먼저 출발해 먼저 도착하는 편 중 출발이 가장 늦은 편이에요. 출발 시각이 같으면 도착이 빠른 경로를, 도착도 같으면 환승이 적은 경로를 골라요. 환승은 최대 2회, 각 5분 이상으로 계산했어요. 신림선 이용 경로가 따로 있으면 상세 화면 아래에서 확인할 수 있어요.</p><p>1~4호선은 평일표에 12월 31일 특별표를 합치고, 같은 열차는 특별표를 우선했어요. 5~8호선은 공사가 발표한 당일 정규·변경·임시편을 사용해요. 종착역에 22시 이후 도착하는 열차 중 20시 이후 출발하는 경로를 찾아요. 신림선은 자정 이후 평일 배차를 바탕으로 추정하며 연장편은 포함하지 않아요.</p><p><b>운휴·변경 안내</b>　1호선 G512는 운휴하며 K512는 구로까지 운행해요. 2호선 회송 9504·9505·9507은 제외했어요. 급행 통과역에서는 승하차할 수 없어요.</p><p>평일편은 당일 추가 변경 가능성이 있어요. 연결편 미확인은 수록 범위와 환승 조건을 만족한 경로가 없다는 뜻이에요. 출발 전 역 안내를 확인하세요.</p><p><a href="https://www.korail.com/ticket/reserve/train-timeTable" target="_blank" rel="noopener">코레일 평일·임시 시간표</a> · <a href="https://data.seoul.go.kr/dataList/OA-22522/F/1/datasetView.do" target="_blank" rel="noopener">서울시 2·3호선 평일 자료(2025.9)</a> · <a href="https://www.seoulmetro.co.kr/kr/cyberStation.do" target="_blank" rel="noopener">역별 시간표</a></p><p>지도를 끌어서 이동하고 휠이나 두 손가락으로 확대·축소하세요. 전은 앞차, 막은 막차예요. 앞차나 막차를 누르면 지도에 경로가 표시돼요. 노란 번호는 환승 순서예요.</p><p>방문 횟수와 유입 채널을 공개 카운터 Hits.sh로 집계해요. 검색한 역과 공유 주소는 전송하지 않아요.</p><small>2026.12.30 확인　<a href="https://www.seoul.go.kr/story/bell/mobile.html" target="_blank" rel="noopener">서울시 공지</a> · <a href="https://topis.seoul.go.kr/notice/openNoticeList.do" target="_blank" rel="noopener">TOPIS</a> · <a href="https://www.seoulmetro.co.kr/kr/board.do?menuIdx=546&bbsIdx=2222209" target="_blank" rel="noopener">공사 공지</a> · <a href="https://www.seoulmetro.co.kr/boardFileDown.do?file_idx=31386" target="_blank" rel="noopener">공식 시간표 XLSX</a></small>')
 };
 const line=l=>({'2내':'2호선 내선','2외':'2호선 외선','2신':'신정지선','2성':'성수지선',S:'신림선'}[l]||l+'호선');
 function pick(n,other=false){
@@ -431,7 +431,7 @@ function pick(n,other=false){
  const listing=direct.length?'<details class="direct"><summary>심야 직통 시간표 · '+direct.length+'편</summary><table><thead><tr><th>열차</th><th>출발</th><th>도착</th></tr></thead><tbody>'+direct.sort((a,b)=>b[0]-a[0]).map(([dep,arr,no,end,l,flag])=>'<tr><td>'+end+'행<small>'+line(l)+' · '+no+' · '+category[flag]+'</small></td><td>'+clock(dep)+'</td><td>'+clock(arr)+'</td></tr>').join('')+'</tbody></table><small>늦게 출발하는 순서예요. 자정 이후는 1월 1일이에요. 평일 표시는 정규 시간표 기준으로 당일 운행이 달라질 수 있어요.</small></details>':'';
  const time=t=>t.slice(0,5)+(t.length>5&&t.slice(6)!=='00'?'<span>'+t.slice(5)+'</span>':'');
  const route=r=>r.map((l,j)=>`<div class="step"><i style="background:${({1:'#154594',2:'#008655',3:'#bd4a04',4:'#0078ad',5:'#8253b5',6:'#995527',7:'#66700e',8:'#cd2766',S:'#526f9e'})[l[0][0]]}">${l[0][0]}</i><div><b>${l[3]} ${l[4]}</b><small>${line(l[0])} · ${l[2]}행${l[0]==='S'?' (추정)':' · '+l[1]+' · '+category[l[9]]} · ${l[7]} 쪽</small></div></div>${j<r.length-1?'<div class="change">'+l[5]+' '+l[6]+(l[0]==='S'?'경':'')+' 도착 · 환승</div>':''}`).join('')+'<div class="finish">'+destination+' '+r.at(-1)[6]+' 도착</div>';
- show(`<h2>${n} <span>→</span> ${destination}</h2>${pp.map((r,i)=>`<details name="trip" class="ride ${i===pp.length-1?'final':''}"><summary aria-label="${i===pp.length-1?'막차':'앞차'} ${r[0][4]} 출발, ${destination} ${r.at(-1)[6]} 도착, 경로 보기"><em>${i===pp.length-1?'막차':'앞차'}</em><time>${time(r[0][4])}</time><span>→</span><time>${time(r.at(-1)[6])}</time><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 6l5 5 5-5" stroke="currentColor" stroke-width="1.8" fill="none"/></svg></summary><button class="more" aria-expanded="false">상세 경로 보기</button><div class="legs">${route(r)}</div></details>`).join('')}<div class="caption">${year}</div>${listing}${alt[n]?'<button id="swap">'+(other?'기본 노선 보기':'신림선 이용 시각 보기')+'</button>':''}`);
+ show(`<h2>${n} <span>→</span> ${destination}</h2>${pp.map((r,i)=>`<details name="trip" class="ride ${i===pp.length-1?'final':''}"><summary aria-label="${i===pp.length-1?'막차':'앞차'} ${r[0][4]} 출발, ${destination} ${r.at(-1)[6]} 도착, 경로 보기"><em>${i===pp.length-1?'막차':'앞차'}</em><time>${time(r[0][4])}</time><span>→</span><time>${time(r.at(-1)[6])}</time><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 6l5 5 5-5" stroke="currentColor" stroke-width="1.8" fill="none"/></svg></summary><button class="more" aria-expanded="false">상세 경로 보기</button><div class="legs">${route(r)}</div></details>`).join('')}<div class="caption">${pp.length===1?"막차보다 먼저 도착하는 앞차를 찾지 못했어요.<br>":""}${year}</div>${listing}${alt[n]?'<button id="swap">'+(other?'기본 노선 보기':'신림선 이용 시각 보기')+'</button>':''}`);
  const cards=[...$('body').querySelectorAll('.ride')];
  cards.forEach((d,i)=>{
   const btn=d.querySelector('.more');
@@ -477,12 +477,12 @@ function solve(table,dst){
     let memo=visited.get(run);
     if(!memo)visited.set(run,memo=new Map());
     const offset=(j*1024)*(next.s?1:-1);
-    if(memo.get(offset-1)<=next.cost)continue;
+    if(memo.get(offset-1)<=next.arrival)continue;
     let upto=j-1;
     while(upto>=0&&!seen.has(stops[upto][0]))upto--;
     const key=offset+upto;
-    if(memo.get(key)<=next.cost)continue;
-    memo.set(key,next.cost)
+    if(memo.get(key)<=next.arrival)continue;
+    memo.set(key,next.arrival)
    }
    const added=[];
    for(let i=j-1;i>=0;i--){
@@ -490,9 +490,9 @@ function solve(table,dst){
     if(seen.has(from))break;
     seen.add(from);added.push(from);
     if(dep<72000||dep>=arr||names[from]==='종각')continue;
-    const cost=next?next.cost+240:arr,c={run,i,j,next,dep,cost,s:run[0]==='S'||next?.s};
+    const arrival=next?next.arrival:arr,c={run,i,j,next,dep,arrival,depth,s:run[0]==='S'||next?.s};
     const pool=c.s?withS[from]:best[from],prev=pool.get(dep);
-    if(!prev||prev.cost>cost)pool.set(dep,c);
+    if(!prev||arrival<prev.arrival||(arrival===prev.arrival&&depth<prev.depth))pool.set(dep,c);
     if(depth<2&&dep>=72300&&transfers(from,run[0]).length)visit(from,dep-300,c,depth+1);
    }
    for(const n of added)seen.delete(n)
@@ -511,7 +511,12 @@ function solve(table,dst){
  }
  const result={};
  alt={};
- const pair=m=>[...m.values()].sort((a,b)=>b.dep-a.dep).slice(0,2).reverse().map(unpack);
+ // Compare service-day seconds before formatting post-midnight times.
+ function pair(m){
+  const [last,...earlier]=[...m.values()].sort((a,b)=>b.dep-a.dep);
+  const before=earlier.find(c=>c.arrival<last.arrival);
+  return before?[unpack(before),unpack(last)]:[unpack(last)]
+ }
  best.forEach((m,id)=>{
   const other=withS[id],n=names[id];
   if(m.size)result[n]=pair(m);
@@ -552,7 +557,7 @@ function render(n,i){
     const y=6+j*36,c=j?'#d4ff85':'#f2f6ff';
     if(j)panel+='<rect x="-106" y="18" width="212" height="33" rx="9" fill="#293959"/>';
     panel+=text(-91,y,j?'막':'전',17,c);
-    if(!r){panel+=text(12,y,'미확인',18,c);continue}
+    if(!r){panel+=text(12,y,'—',18,c);continue}
     const time=t=>t.slice(0,5)+(t.length>5&&t.slice(6)!=='00'?'<tspan font-size="15">'+t.slice(5)+'</tspan>':'');
     panel+=text(-37,y,time(r[0][4]),21,c)+text(12,y,'→',17,'#b6c4df')+text(62,y,time(r.at(-1)[6]),21,c)
    }
